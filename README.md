@@ -1,4 +1,25 @@
 # webflux-kotlin-nuxt-app [![Build Status](https://travis-ci.org/daggerok/webflux-kotlin-nuxt-app.svg?branch=master)](https://travis-ci.org/daggerok/webflux-kotlin-nuxt-app)
+## Build and run
+
+Old project, built on its own era versions (no upgrades): JDK 8 (Gradle 6.0.1 wrapper works with JDK 8 to 13), Spring Boot 2.2, Kotlin 1.3. The Nuxt 2.11 UI is built by Gradle with the Node 13.3.0 and npm 6.13.4 it downloads itself (no local Node needed; Node 13 has no Apple Silicon build, so build on Linux, Intel Mac or in CI).
+
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)   # macOS; on Linux point it to any JDK 8
+./gradlew build                                     # builds ui (nuxt generate) and the server jar
+java -jar build/libs/*.jar                          # run on http://127.0.0.1:8080
+```
+
+`ui/package-lock.json` pins the UI dependencies as they were on 2019-12-22 (last UI commit): without it a fresh `npm install` pulls newer transitive packages that break Nuxt 2.11. It was made with:
+
+```bash
+cd ui && npx npm@6.13.4 install --before=2019-12-22T03:10:19+02:00 --package-lock-only
+```
+
+Server only, without the UI (works on any machine): `./gradlew build -x :ui:build`
+
+CI: GitHub Actions, [ci.yml](.github/workflows/ci.yml), `./gradlew build` on JDK 8.
+
+
 Spring WebFlux reactive non-blocking streamming backend + Nuxt.js Vuetify mobile first Frontend
 
 ## branches
@@ -7,7 +28,7 @@ Spring WebFlux reactive non-blocking streamming backend + Nuxt.js Vuetify mobile
 * [using ionic](https://github.com/daggerok/webflux-kotlin-nuxt-app/tree/ionic)
 * [using vuetify](https://github.com/daggerok/webflux-kotlin-nuxt-app/tree/master)
 
-## build and run
+## run
 
 ```bash
 ./gradlew bootRun
