@@ -8,6 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # fibers 4.0.2 has no prebuilt binary for Node 13 and builds with the old node-gyp, which needs python <= 3.8
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.8'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

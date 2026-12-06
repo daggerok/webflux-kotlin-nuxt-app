@@ -1,7 +1,7 @@
 # webflux-kotlin-nuxt-app [![Build Status](https://travis-ci.org/daggerok/webflux-kotlin-nuxt-app.svg?branch=master)](https://travis-ci.org/daggerok/webflux-kotlin-nuxt-app)
 ## Build and run
 
-Old project, built on its own era versions (no upgrades): JDK 8 (Gradle 6.0.1 wrapper works with JDK 8 to 13), Spring Boot 2.2, Kotlin 1.3. The Nuxt 2.11 UI is built by Gradle with the Node 13.3.0 and npm 6.13.4 it downloads itself (no local Node needed; Node 13 has no Apple Silicon build, so build on Linux, Intel Mac or in CI).
+Old project, built on its own era versions (no upgrades): JDK 8 (Gradle 6.0.1 wrapper works with JDK 8 to 13), Spring Boot 2.2, Kotlin 1.3. The Nuxt 2.11 UI is built by Gradle with the Node 13.3.0 and npm 6.13.4 it downloads itself (no local Node needed, but `fibers` is compiled by node-gyp, which needs Python 3.8 or older and a C++ compiler; Node 13 has no Apple Silicon build, so build on Linux, Intel Mac or in CI).
 
 ```bash
 export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)   # macOS; on Linux point it to any JDK 8
